@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Oxanium', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --aq-bg: #f3f6fb;
+    --aq-surface: #ffffff;
+    --aq-surface-elevated: #eaf0f8;
+    --aq-border: rgba(15, 35, 72, 0.12);
+    --aq-border-strong: rgba(2, 132, 199, 0.38);
+    --aq-accent: #0284c7;
+    --aq-accent-cyan: #0891b2;
+    --aq-glow: rgba(2, 132, 199, 0.16);
+    color-scheme: light;
+  }
+
+  .dark {
+    --aq-bg: #04070f;
+    --aq-surface: #081122;
+    --aq-surface-elevated: #0c1a33;
+    --aq-border: rgba(148, 197, 255, 0.14);
+    --aq-border-strong: rgba(34, 211, 238, 0.45);
+    --aq-accent: #2f80ff;
+    --aq-accent-cyan: #22d3ee;
+    --aq-glow: rgba(34, 211, 238, 0.22);
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-body);
+    background-color: var(--aq-bg);
+    scroll-padding-top: 84px;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.aq-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.light-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(2, 132, 199, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 132, 199, 0.065) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.aq-radial-glow {
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 45%,
+    rgba(37, 99, 235, 0.22) 0%,
+    rgba(6, 182, 212, 0.08) 42%,
+    transparent 75%
+  );
+}
+
+.aq-glass-card {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(15, 35, 72, 0.12);
+  box-shadow: 0 8px 32px rgba(10, 25, 55, 0.06);
+}
+
+.dark .aq-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(10, 22, 46, 0.78) 0%,
+    rgba(5, 11, 24, 0.86) 100%
+  );
+  border: 1px solid rgba(125, 211, 252, 0.14);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+}
+
+.aq-glass-card:hover {
+  border-color: rgba(2, 132, 199, 0.42);
+}
+
+.dark .aq-glass-card:hover {
+  border-color: rgba(34, 211, 238, 0.48);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(34, 211, 238, 0.12);
+}
+
+.aq-glow-text {
+  text-shadow: 0 0 28px rgba(34, 211, 238, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
